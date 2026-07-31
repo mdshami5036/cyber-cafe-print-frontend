@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import * as pdfjsLib from 'pdfjs-dist';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { 
   UploadCloud, 
   FileText, 
@@ -965,6 +966,7 @@ export default function App() {
         )}
 
       </main>
+      <SpeedInsights />
     </div>
   );
 }
