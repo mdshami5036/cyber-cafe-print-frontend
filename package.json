@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@vercel/speed-insights": "^2.0.0",
     "lucide-react": "^0.368.0",
     "pdfjs-dist": "3.4.120",
     "react": "^18.2.0",
