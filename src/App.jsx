@@ -53,16 +53,29 @@ export default function App() {
   const [printStatus, setPrintStatus] = useState('idle'); // 'idle', 'submitting', 'queued', 'processing', 'completed', 'error'
   const [jobId, setJobId] = useState(null);
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
+  const [rates, setRates] = useState({ bw: 5, color: 10 });
 
   const canvasRef = useRef(null);
   const fileInputRef = useRef(null);
+
+  // Fetch live rates from backend dynamically
+  useEffect(() => {
+    fetch(`${BACKEND_URL}/api/config/rates`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.success && data.priceBw && data.priceColor) {
+          setRates({ bw: data.priceBw, color: data.priceColor });
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   // Dynamic Pricing Calculation
   const selectedPagesCount = pageSelectionType === 'all' 
     ? (numPages > 0 ? numPages : 1)
     : (selectedPages.length > 0 ? selectedPages.length : 0);
   
-  const ratePerPage = colorMode === 'color' ? 10 : 5;
+  const ratePerPage = colorMode === 'color' ? rates.color : rates.bw;
   const totalPagesToPrint = selectedPagesCount * copies;
   const totalPrice = totalPagesToPrint * ratePerPage;
 
@@ -490,7 +503,7 @@ export default function App() {
             <div className="text-center mb-6">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-violet-950/80 border border-violet-500/30 text-violet-300 text-xs font-bold rounded-full mb-3 shadow-glass-sm">
                 <Sparkles className="w-3.5 h-3.5 text-violet-400" />
-                B&W ₹5/pg • Color ₹10/pg
+                B&W ₹{rates.bw}/pg • Color ₹{rates.color}/pg
               </span>
               <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-2">
                 Print Direct From Phone
