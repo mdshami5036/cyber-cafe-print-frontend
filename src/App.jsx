@@ -664,14 +664,14 @@ export default function App() {
               {/* Print Config Card */}
               <div className="glass-panel p-5 sm:p-6 rounded-3xl shadow-glass-md flex flex-col gap-5 border border-slate-800/80">
                 
-                {/* 1. COLOR MODE SELECTOR (B&W ₹5 vs COLOR ₹10) */}
+                {/* 1. COLOR MODE SELECTOR */}
                 <div>
                   <div className="flex justify-between items-center mb-2.5">
                     <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
                       <Palette className="w-4 h-4 text-violet-400" /> 1. Select Color Mode
                     </h4>
                     <span className="text-[11px] font-bold text-amber-400 bg-amber-950/40 border border-amber-500/30 px-2.5 py-0.5 rounded-full">
-                      {colorMode === 'color' ? 'Color @ ₹10/pg' : 'B&W @ ₹5/pg'}
+                      {colorMode === 'color' ? `Color @ ₹${rates.color}/pg` : `B&W @ ₹${rates.bw}/pg`}
                     </span>
                   </div>
 
@@ -686,7 +686,7 @@ export default function App() {
                       }`}
                     >
                       <span className="text-sm font-bold">Black & White (B&W)</span>
-                      <span className="text-[11px] text-slate-400">₹5 / page</span>
+                      <span className="text-[11px] text-slate-400">₹{rates.bw} / page</span>
                     </button>
 
                     <button
@@ -699,7 +699,7 @@ export default function App() {
                       }`}
                     >
                       <span className="text-sm font-bold text-violet-300">Color Print</span>
-                      <span className="text-[11px] text-violet-400">₹10 / page</span>
+                      <span className="text-[11px] text-violet-400">₹{rates.color} / page</span>
                     </button>
                   </div>
                 </div>
