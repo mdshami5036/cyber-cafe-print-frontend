@@ -549,11 +549,11 @@ export default function App() {
               <div className="flex flex-wrap justify-center gap-2 text-[11px] font-semibold">
                 <span className="bg-slate-950/80 text-slate-300 px-3 py-1 rounded-full border border-slate-800 flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                  B&W: ₹5 / Page
+                  B&W: ₹{rates.bw} / Page
                 </span>
                 <span className="bg-slate-950/80 text-slate-300 px-3 py-1 rounded-full border border-slate-800 flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-violet-400"></span>
-                  Color: ₹10 / Page
+                  Color: ₹{rates.color} / Page
                 </span>
               </div>
             </form>
